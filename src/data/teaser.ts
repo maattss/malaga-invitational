@@ -5,8 +5,8 @@ export interface CourseTeaser {
   tone: BlockTone
   name: string
   claim: string
-  /** Banenavnet er ikke offentliggjort ennå */
-  secret?: boolean
+  /** Banens egen nettside. Utelates når banen ikke er bestemt. */
+  url?: string
 }
 
 export const teaser = {
@@ -21,26 +21,27 @@ export const courses: CourseTeaser[] = [
     tone: 'yellow',
     name: 'Camiral Golf',
     claim: 'Her spilles Ryder Cup i 2031. Vi tar tre runder først.',
+    url: 'https://www.camiral.com/en/golf/stadium-course',
   },
   {
     rounds: 3,
     tone: 'red',
     name: 'Real Club de Golf El Prat',
     claim: 'Vertskap for DP World Tour det siste tiåret, og rangert som nummer 7 i Spania.',
+    url: 'https://www.realclubdegolfelprat.com/en/',
   },
   {
     rounds: 2,
     tone: 'white',
     name: 'Topp 10 i Spania',
     claim: 'Hvilken bane det blir, kommer senere.',
-    secret: true,
   },
   {
     rounds: 2,
     tone: 'mint',
-    name: 'Topp 30 i Spania',
-    claim: 'Også denne holder vi tett om litt til.',
-    secret: true,
+    name: 'Empordà Golf',
+    claim: 'Topp 30-bane i Spania, ved Costa Brava.',
+    url: 'https://www.empordagolf.com/en',
   },
 ]
 
