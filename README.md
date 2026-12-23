@@ -1,4 +1,4 @@
-# Barcelona Invitational 2027 🏌️‍♂️⛳️
+# Málaga Invitational 2027 🏌️‍♂️⛳️
 
 Teaser for golfturen til Barcelona, 25. juni – 2. juli 2027. Innholdet ligger i
 `src/data/teaser.ts` og `src/components/teaser/`.

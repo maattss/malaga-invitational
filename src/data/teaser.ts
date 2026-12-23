@@ -77,7 +77,10 @@ export const flights: FlightTeaser[] = [
 
 // Foreløpig plan. Rekkefølge og netter er ikke bestemt.
 export const hotels = [
-  { name: 'Gran Hotel Verdi', place: 'Sabadell, omtrent fire kilometer fra El Prat' },
-  { name: 'Camiral', place: 'På golfanlegget, sør for Girona' },
-  { name: 'Empordà Golf Resort', place: 'Gualta, ved Costa Brava' },
+  {
+    name: 'Gran Hotel Verdi',
+    place: 'I Sabadell, et kvarter fra El Prat og en halvtime fra Barcelona',
+  },
+  { name: 'Camiral', place: 'På golfanlegget sør for Girona, drøyt en time fra Barcelona' },
+  { name: 'Empordà Golf Resort', place: 'I Gualta ved Costa Brava, knappe to timer fra Barcelona' },
 ]
