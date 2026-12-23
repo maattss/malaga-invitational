@@ -103,9 +103,11 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
       </div>
     </section>
 
-    <footer class="wrap more">
-      <h2>Mer info kommer</h2>
-      <p>Tee-times og resten av programmet legges ut her når det er klart.</p>
+    <footer class="more">
+      <div class="wrap">
+        <h2>Mer info kommer</h2>
+        <p>Tee-times og resten av programmet legges ut her når det er klart.</p>
+      </div>
     </footer>
   </main>
 </template>
@@ -143,7 +145,9 @@ h2 {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  /* Fyller også bak verktøylinjen i Safari, mens teksten holder seg over den. */
+  min-height: 100lvh;
+  padding-bottom: calc(100lvh - 100svh);
   overflow: hidden;
   background: #0c3d29;
   color: #fff;
@@ -359,8 +363,10 @@ h3 {
   font-size: 1.125rem;
 }
 
-/* Avslutning */
+/* Avslutning. Samme grønnfarge som body, som Safari bruker bak verktøylinjen. */
 .more {
+  background: #0c3d29;
+  color: #fff;
   padding-block: clamp(4rem, 9vw, 7rem) calc(clamp(4rem, 9vw, 7rem) + env(safe-area-inset-bottom));
 }
 .more p {
