@@ -48,6 +48,15 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
           <div>
             <h3>{{ c.name }}</h3>
             <p>{{ c.claim }}</p>
+            <a
+              v-if="c.url"
+              :href="c.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`Se banen: ${c.name} (åpnes i ny fane)`"
+            >
+              Se banen
+            </a>
           </div>
           <p class="count">{{ c.rounds }} runder</p>
         </li>
@@ -94,7 +103,7 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
 
     <footer class="wrap more">
       <h2>Mer info kommer</h2>
-      <p>Tee-tider og de to siste banene legges ut her når det er klart.</p>
+      <p>Tee-tider og den siste banen legges ut her når det er klart.</p>
     </footer>
   </main>
 </template>
@@ -224,6 +233,22 @@ h3 {
   max-width: 34rem;
   font-size: 1.125rem;
   color: #2f5544;
+}
+.rounds li a {
+  display: inline-block;
+  padding-block: 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.rounds li a:hover {
+  text-decoration-color: #ee3a2c;
+}
+.rounds li a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 .rounds li .count {
   margin-top: 0;
