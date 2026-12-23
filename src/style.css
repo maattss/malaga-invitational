@@ -31,8 +31,7 @@
 
   html {
     scroll-padding-top: 5rem;
-    /* Fills the iOS safe-area / notch behind the green hero + footer */
-    background-color: hsl(154 53% 16%);
+    background-color: #0c3d29;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -42,7 +41,9 @@
   }
 
   body {
-    background-color: hsl(var(--background));
+    /* iOS 26 Safari ignores theme-color and tints the areas behind the status bar and
+       toolbar with this colour, so it has to match the top and bottom of the page. */
+    background-color: #0c3d29;
     color: hsl(var(--foreground));
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;

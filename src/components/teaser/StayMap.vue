@@ -147,6 +147,7 @@ figcaption {
   font-size: 0.875rem;
 }
 figcaption a {
+  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

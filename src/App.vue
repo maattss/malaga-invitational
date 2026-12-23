@@ -46,7 +46,7 @@ onMounted(() => {
       Hopp til innhold
     </a>
     <SiteNav />
-    <main id="innhold">
+    <main id="innhold" class="bg-background">
       <HeroSection />
       <FlightsSection />
       <AccommodationSection />
