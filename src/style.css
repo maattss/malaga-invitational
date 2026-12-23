@@ -48,6 +48,12 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
+
+  /* Set by TeaserPage once the hero is scrolled away; same colour as its --paper. */
+  html.past-hero,
+  .past-hero body {
+    background-color: #edf2ee;
+  }
 }
 
 .hero-gradient {

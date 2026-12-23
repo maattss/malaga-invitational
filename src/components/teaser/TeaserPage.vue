@@ -10,6 +10,21 @@ let timer: number | undefined
 onMounted(() => (timer = window.setInterval(() => (now.value = new Date()), 60_000)))
 onUnmounted(() => window.clearInterval(timer))
 
+// Safari på iOS 26 farger feltene bak statuslinjen og verktøylinjen etter bakgrunnen på
+// body: grønn så lenge toppbildet vises, deretter samme lyse farge som avslutningen.
+const hero = ref<HTMLElement>()
+let observer: IntersectionObserver | undefined
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) =>
+    document.documentElement.classList.toggle('past-hero', !entry.isIntersecting),
+  )
+  if (hero.value) observer.observe(hero.value)
+})
+onUnmounted(() => {
+  observer?.disconnect()
+  document.documentElement.classList.remove('past-hero')
+})
+
 const countdown = computed(() => {
   const n = now.value
   const today = new Date(n.getFullYear(), n.getMonth(), n.getDate())
@@ -25,7 +40,7 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
 
 <template>
   <main class="teaser font-display">
-    <section class="hero">
+    <section ref="hero" class="hero">
       <EixampleMap class="map" />
       <div class="wrap hero-text">
         <h1>
@@ -363,10 +378,8 @@ h3 {
   font-size: 1.125rem;
 }
 
-/* Avslutning. Samme grønnfarge som body, som Safari bruker bak verktøylinjen. */
+/* Avslutning */
 .more {
-  background: #0c3d29;
-  color: #fff;
   padding-block: clamp(4rem, 9vw, 7rem) calc(clamp(4rem, 9vw, 7rem) + env(safe-area-inset-bottom));
 }
 .more p {
