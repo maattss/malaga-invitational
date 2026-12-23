@@ -43,3 +43,39 @@ export const courses: CourseTeaser[] = [
     secret: true,
   },
 ]
+
+export interface FlightTeaser {
+  label: string
+  date: string
+  from: string
+  to: string
+  departs: string
+  arrives: string
+}
+
+// Direktefly med Norwegian. Tider hentet fra norwegian.com 23. desember 2026.
+export const flights: FlightTeaser[] = [
+  {
+    label: 'Ut',
+    date: 'Fredag 25. juni',
+    from: 'Stavanger',
+    to: 'Barcelona',
+    departs: '11:45',
+    arrives: '14:45',
+  },
+  {
+    label: 'Hjem',
+    date: 'Fredag 2. juli',
+    from: 'Barcelona',
+    to: 'Stavanger',
+    departs: '08:00',
+    arrives: '11:05',
+  },
+]
+
+// Foreløpig plan. Rekkefølge og netter er ikke bestemt.
+export const hotels = [
+  { name: 'Gran Hotel Verdi', place: 'Sabadell, omtrent fire kilometer fra El Prat' },
+  { name: 'Camiral', place: 'På golfanlegget, sør for Girona' },
+  { name: 'Empordà Golf Resort', place: 'Gualta, ved Costa Brava' },
+]
