@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import CityBlock from './CityBlock.vue'
 import EixampleMap from './EixampleMap.vue'
-import { courses, teaser } from '@/data/teaser'
+import { courses, flights, hotels, teaser } from '@/data/teaser'
 
 const now = ref(new Date())
 let timer: number | undefined
@@ -37,7 +37,7 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
     </section>
 
     <section class="wrap rounds" aria-labelledby="runder">
-      <h2 id="runder">{{ totalRounds }} runder på åtte dager</h2>
+      <h2 id="runder">{{ totalRounds }} runder på seks dager</h2>
       <ul>
         <li v-for="c in courses" :key="c.name" v-reveal>
           <div class="tiles" aria-hidden="true">
@@ -54,18 +54,47 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
       </ul>
     </section>
 
+    <section class="flights" aria-labelledby="fly">
+      <div class="wrap">
+        <h2 id="fly">Direkte fra Stavanger</h2>
+        <p class="lead">Vi flyr med Norwegian begge veier.</p>
+        <ul>
+          <li v-for="f in flights" :key="f.label">
+            <p class="leg">{{ f.label }}, {{ f.date.toLowerCase() }}</p>
+            <div class="route">
+              <p>
+                <time>{{ f.departs }}</time>
+                {{ f.from }}
+              </p>
+              <span class="line" aria-hidden="true" />
+              <p>
+                <time>{{ f.arrives }}</time>
+                {{ f.to }}
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="hotel" aria-labelledby="hotell">
       <div class="wrap hotel-grid">
-        <h2 id="hotell">Vi bor på Gran Hotel Verdi</h2>
-        <p>
-          Hotellet ligger i Sabadell, like nord for Barcelona og omtrent fire kilometer fra El Prat.
-        </p>
+        <div>
+          <h2 id="hotell">Tre steder å bo</h2>
+          <p class="lead">Dette er planen så langt. Rekkefølgen kommer senere.</p>
+        </div>
+        <ul>
+          <li v-for="h in hotels" :key="h.name">
+            <h3>{{ h.name }}</h3>
+            <p>{{ h.place }}</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <footer class="wrap more">
       <h2>Mer info kommer</h2>
-      <p>Fly, tee-tider og de to siste banene legges ut her når det er klart.</p>
+      <p>Tee-tider og de to siste banene legges ut her når det er klart.</p>
     </footer>
   </main>
 </template>
@@ -213,6 +242,47 @@ h3 {
   }
 }
 
+/* Fly */
+.flights {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  background: #0c3d29;
+  color: #fff;
+}
+.lead {
+  margin-top: 1rem;
+}
+.flights ul {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+.leg {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffc629;
+}
+.route {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+}
+.route time {
+  display: block;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 750;
+  font-stretch: 75%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.line {
+  flex: 1;
+  max-width: 8rem;
+  height: 2px;
+  background: #8edbab;
+}
+
 /* Hotell */
 .hotel {
   background: #ffc629;
@@ -222,7 +292,7 @@ h3 {
   gap: 1.25rem;
   padding-block: clamp(3.5rem, 8vw, 6rem);
 }
-.hotel p,
+.lead,
 .more p {
   max-width: 32rem;
   font-size: clamp(1.125rem, 2vw, 1.375rem);
@@ -230,9 +300,21 @@ h3 {
 @media (min-width: 800px) {
   .hotel-grid {
     grid-template-columns: 1fr 1fr;
-    align-items: end;
     gap: 4rem;
   }
+  .flights ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.hotel li {
+  padding-block: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+.hotel li p {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
 }
 
 /* Avslutning */
