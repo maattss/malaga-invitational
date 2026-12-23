@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import CityBlock from './CityBlock.vue'
 import EixampleMap from './EixampleMap.vue'
+import StayMap from './StayMap.vue'
 import { courses, flights, hotels, teaser } from '@/data/teaser'
 
 const now = ref(new Date())
@@ -28,10 +29,10 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
       <EixampleMap class="map" />
       <div class="wrap hero-text">
         <h1>
+          <span class="event">Málaga Invitational</span>
           <span class="city-name">Barcelona</span>
-          <span class="event">Invitational 2027</span>
         </h1>
-        <p class="dates">25. juni – 2. juli</p>
+        <p class="dates">25. juni – 2. juli 2027</p>
         <p class="countdown">{{ countdown }}</p>
       </div>
     </section>
@@ -88,7 +89,7 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
 
     <section class="hotel" aria-labelledby="hotell">
       <div class="wrap hotel-grid">
-        <div>
+        <div class="hotel-intro">
           <h2 id="hotell">Tre steder å bo</h2>
           <p class="lead">Dette er planen så langt. Rekkefølgen kommer senere.</p>
         </div>
@@ -98,6 +99,7 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
             <p>{{ h.place }}</p>
           </li>
         </ul>
+        <StayMap class="hotel-map" />
       </div>
     </section>
 
@@ -168,7 +170,7 @@ h2 {
   letter-spacing: -0.015em;
 }
 .event {
-  margin-top: 0.4em;
+  margin-bottom: 0.35em;
   font-size: clamp(1.75rem, 8.5vw, 3rem);
   font-weight: 600;
   line-height: 1;
@@ -333,6 +335,21 @@ h3 {
   }
 }
 
+.hotel-map {
+  order: 1;
+}
+.hotel ul {
+  order: 2;
+}
+@media (min-width: 800px) {
+  .hotel-grid {
+    grid-template-rows: auto 1fr;
+    gap: 2.5rem 4rem;
+  }
+  .hotel-map {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
 .hotel li {
   padding-block: 1.25rem;
   border-top: 2px solid var(--ink);
