@@ -19,8 +19,8 @@ export const courses: CourseTeaser[] = [
   {
     rounds: 3,
     tone: 'yellow',
-    name: 'Camiral Golf',
-    claim: 'Her spilles Ryder Cup i 2031. Vi tar tre runder først.',
+    name: 'Camiral Stadium Course',
+    claim: 'Her spilles Ryder Cup i 2031.',
     url: 'https://www.camiral.com/en/golf/stadium-course',
   },
   {
@@ -33,8 +33,9 @@ export const courses: CourseTeaser[] = [
   {
     rounds: 2,
     tone: 'white',
-    name: 'Topp 10 i Spania',
-    claim: 'Hvilken bane det blir, kommer senere.',
+    name: 'Camiral Tour Course',
+    claim: 'Topp 10-bane i Spania, på samme anlegg som Ryder Cup-banen.',
+    url: 'https://www.camiral.com/en/golf/tour-course',
   },
   {
     rounds: 2,
