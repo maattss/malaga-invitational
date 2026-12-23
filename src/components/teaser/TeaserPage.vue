@@ -103,7 +103,7 @@ const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
 
     <footer class="wrap more">
       <h2>Mer info kommer</h2>
-      <p>Tee-tider og resten av programmet legges ut her når det er klart.</p>
+      <p>Tee-times og resten av programmet legges ut her når det er klart.</p>
     </footer>
   </main>
 </template>

@@ -18,7 +18,7 @@ function mapsUrl(course: string) {
       <SectionHeading
         eyebrow="Golf"
         title="Dag-for-dag program"
-        description="Tee-tider og anbefalt avreisetid for hver bane. Avreisetidene inkluderer 30 min buffer før første tee – juster ved behov."
+        description="Tee-times og anbefalt avreisetid for hver bane. Avreisetidene inkluderer 30 min buffer før første tee – juster ved behov."
       />
 
       <div
@@ -26,7 +26,7 @@ function mapsUrl(course: string) {
       >
         <Info class="mt-0.5 h-4 w-4 shrink-0" />
         <p>
-          <strong>Merk:</strong> De fleste tee-tidene er bekreftet. Tidene for
+          <strong>Merk:</strong> De fleste tee-times er bekreftet. Tidene for
           <strong>fredag</strong> (Torrequebrada) og
           <strong>søndag ettermiddag</strong>
           (Santana) er foreløpige estimater (merket «est.»). Selve Málaga Invitational teller kun
