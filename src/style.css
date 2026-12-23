@@ -41,8 +41,9 @@
   }
 
   body {
-    /* iOS 26 Safari ignores theme-color and tints the areas behind the status bar and
-       toolbar with this colour, so it has to match the top and bottom of the page. */
+    /* iPhone Safari (seen in iOS 27.3) ignores theme-color and the html background, and fills
+       the area above the page and the overscroll at both ends with this colour. While
+       scrolling, the page itself shows behind the status bar and toolbar. */
     background-color: #0c3d29;
     color: hsl(var(--foreground));
     -webkit-font-smoothing: antialiased;

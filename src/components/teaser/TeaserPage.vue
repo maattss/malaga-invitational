@@ -10,8 +10,8 @@ let timer: number | undefined
 onMounted(() => (timer = window.setInterval(() => (now.value = new Date()), 60_000)))
 onUnmounted(() => window.clearInterval(timer))
 
-// Safari på iOS 26 farger feltene bak statuslinjen og verktøylinjen etter bakgrunnen på
-// body: grønn så lenge toppbildet vises, deretter samme lyse farge som avslutningen.
+// Safari på iPhone fyller feltet over siden, bak statuslinjen, og overscroll i begge ender
+// med bakgrunnen på body. Den er grønn så lenge toppbildet vises, deretter lys som avslutningen.
 const hero = ref<HTMLElement>()
 let observer: IntersectionObserver | undefined
 onMounted(() => {
@@ -161,11 +161,21 @@ h2 {
   display: flex;
   flex-direction: column;
   /* Fyller også bak verktøylinjen i Safari, mens teksten holder seg over den. */
-  min-height: 100lvh;
-  padding-bottom: calc(100lvh - 100svh);
+  --below-lvh: 0px;
+  min-height: calc(100lvh + var(--below-lvh));
+  padding-bottom: calc(100lvh - 100svh + var(--below-lvh));
   overflow: hidden;
   background: #0c3d29;
   color: #fff;
+}
+/* I stående format viser Safari på iPhone 58 px av siden nedenfor 100lvh (målt i iOS 27.3).
+   Uten tillegget blir det en lys stripe bak verktøylinjen. */
+@supports (-webkit-touch-callout: none) {
+  @media (orientation: portrait) {
+    .hero {
+      --below-lvh: 64px;
+    }
+  }
 }
 .map {
   flex: 1 1 0;
