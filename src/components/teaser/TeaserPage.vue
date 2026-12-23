@@ -1,0 +1,245 @@
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import CityBlock from './CityBlock.vue'
+import EixampleMap from './EixampleMap.vue'
+import { courses, teaser } from '@/data/teaser'
+
+const now = ref(new Date())
+let timer: number | undefined
+onMounted(() => (timer = window.setInterval(() => (now.value = new Date()), 60_000)))
+onUnmounted(() => window.clearInterval(timer))
+
+const countdown = computed(() => {
+  const n = now.value
+  const today = new Date(n.getFullYear(), n.getMonth(), n.getDate())
+  // Avrunding tar høyde for overgangen til sommertid.
+  const days = Math.round((teaser.start.getTime() - today.getTime()) / 86_400_000)
+  if (days > 1) return `${days} dager igjen`
+  if (days === 1) return 'Vi reiser i morgen'
+  return today <= teaser.end ? 'Vi er i gang' : 'Takk for turen'
+})
+
+const totalRounds = courses.reduce((sum, c) => sum + c.rounds, 0)
+</script>
+
+<template>
+  <main class="teaser font-display">
+    <section class="hero">
+      <EixampleMap class="map" />
+      <div class="wrap hero-text">
+        <h1>
+          <span class="city-name">Barcelona</span>
+          <span class="event">Invitational 2027</span>
+        </h1>
+        <p class="dates">25. juni – 2. juli</p>
+        <p class="countdown">{{ countdown }}</p>
+      </div>
+    </section>
+
+    <section class="wrap rounds" aria-labelledby="runder">
+      <h2 id="runder">{{ totalRounds }} runder på åtte dager</h2>
+      <ul>
+        <li v-for="c in courses" :key="c.name" v-reveal>
+          <div class="tiles" aria-hidden="true">
+            <svg v-for="n in c.rounds" :key="n" viewBox="-42 -42 84 84">
+              <CityBlock :tone="c.tone" />
+            </svg>
+          </div>
+          <div>
+            <h3>{{ c.name }}</h3>
+            <p>{{ c.claim }}</p>
+          </div>
+          <p class="count">{{ c.rounds }} runder</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="hotel" aria-labelledby="hotell">
+      <div class="wrap hotel-grid">
+        <h2 id="hotell">Vi bor på Gran Hotel Verdi</h2>
+        <p>
+          Hotellet ligger i Sabadell, like nord for Barcelona og omtrent fire kilometer fra El Prat.
+        </p>
+      </div>
+    </section>
+
+    <footer class="wrap more">
+      <h2>Mer info kommer</h2>
+      <p>Fly, tee-tider og de to siste banene legges ut her når det er klart.</p>
+    </footer>
+  </main>
+</template>
+
+<style scoped>
+.teaser {
+  --ink: #0a3323;
+  --street: #0c3d29;
+  --paper: #edf2ee;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: max(1.5rem, env(safe-area-inset-left));
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.125rem, 5vw, 3.5rem);
+  font-weight: 750;
+  font-stretch: 80%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #0c3d29;
+  color: #fff;
+}
+.map {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 15rem;
+}
+.hero-text {
+  position: relative;
+  padding-block: 1.75rem calc(2rem + env(safe-area-inset-bottom));
+}
+.city-name,
+.event {
+  display: block;
+  font-stretch: 75%;
+}
+.city-name {
+  margin-left: -0.04em;
+  font-size: clamp(4rem, 23vw, 7rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.015em;
+}
+.event {
+  margin-top: 0.4em;
+  font-size: clamp(1.75rem, 8.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  color: #ffc629;
+}
+.dates {
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+}
+.countdown {
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  color: #c4e3d0;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1000px), (min-width: 640px) and (orientation: landscape) {
+  .hero {
+    justify-content: center;
+  }
+  .map {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 56%;
+    height: 100%;
+    /* Bygrunnen fortsetter bak teksten; .hero klipper den. */
+    overflow: visible;
+  }
+  .city-name {
+    font-size: clamp(6rem, 15.5vw, 13rem);
+  }
+}
+
+/* Runder */
+.rounds {
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+.rounds ul {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.rounds li {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-top: 2px solid var(--ink);
+}
+.tiles {
+  display: flex;
+  gap: 0.375rem;
+}
+.tiles svg {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+.rounds li p {
+  margin-top: 0.375rem;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  color: #2f5544;
+}
+.rounds li .count {
+  margin-top: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (min-width: 800px) {
+  .rounds li {
+    grid-template-columns: 17rem 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+  .tiles svg {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+/* Hotell */
+.hotel {
+  background: #ffc629;
+}
+.hotel-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+.hotel p,
+.more p {
+  max-width: 32rem;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+@media (min-width: 800px) {
+  .hotel-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+
+/* Avslutning */
+.more {
+  padding-block: clamp(4rem, 9vw, 7rem) calc(clamp(4rem, 9vw, 7rem) + env(safe-area-inset-bottom));
+}
+.more p {
+  margin-top: 1rem;
+}
+</style>

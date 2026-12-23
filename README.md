@@ -1,8 +1,11 @@
-# Málaga Invitational 2026 🏌️‍♂️⛳️
+# Barcelona Invitational 2027 🏌️‍♂️⛳️
 
-Enkel single-page nettside med all praktisk info for golfturen til Costa del Sol,
-4.–11. juni 2026: fly, baneprogram med tee-tider og avreisetider, overnatting,
-LIV Golf Andalucía og turneringsregler.
+Teaser for golfturen til Barcelona, 25. juni – 2. juli 2027. Innholdet ligger i
+`src/data/teaser.ts` og `src/components/teaser/`.
+
+Den fulle tursiden (fly, program, overnatting, regler) ligger klar bak teaseren, men
+viser fortsatt Málaga 2026. Oppdater `src/data/trip.ts` og sett `showTeaser` til
+`false` i `src/App.vue` når programmet er klart.
 
 ## Teknologi
 

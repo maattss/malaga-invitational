@@ -1,4 +1,4 @@
-const CACHE = 'mi-2026-v2'
+const CACHE = 'bi-2027-v1'
 const CORE = [
   '/',
   '/index.html',
@@ -7,7 +7,6 @@ const CORE = [
   '/icon-192.png',
   '/icon-512.png',
   '/flag.svg',
-  '/airbnb.jpg',
 ]
 
 self.addEventListener('install', (event) => {

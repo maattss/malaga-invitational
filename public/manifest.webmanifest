@@ -1,13 +1,13 @@
 {
-  "name": "Málaga Invitational 2026",
-  "short_name": "Málaga '26",
-  "description": "All praktisk info for golfturen samlet på ett sted – fly, baneprogram, overnatting, vær og LIV Golf Andalucía.",
+  "name": "Barcelona Invitational 2027",
+  "short_name": "Barcelona '27",
+  "description": "Ti runder golf ved Barcelona, 25. juni – 2. juli 2027. Mer info kommer.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#133e2c",
-  "theme_color": "#133e2c",
+  "background_color": "#0c3d29",
+  "theme_color": "#0c3d29",
   "lang": "no",
   "icons": [
     {

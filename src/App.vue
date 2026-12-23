@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import PasswordGate from '@/components/PasswordGate.vue'
-import SeasonEndedOverlay from '@/components/SeasonEndedOverlay.vue'
+import TeaserPage from '@/components/teaser/TeaserPage.vue'
 import SiteNav from '@/components/SiteNav.vue'
 import HeroSection from '@/components/sections/HeroSection.vue'
 import FlightsSection from '@/components/sections/FlightsSection.vue'
@@ -17,8 +17,9 @@ import { inject as injectAnalytics } from '@vercel/analytics'
 
 const unlocked = ref(false)
 
-// Sett til false når neste års program er klart
-const seasonEnded = ref(true)
+// Sett til false når programmet for 2027 ligger i src/data/trip.ts.
+// Seksjonene bak viser fortsatt Málaga 2026.
+const showTeaser = true
 
 onMounted(() => {
   injectAnalytics()
@@ -33,7 +34,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <SeasonEndedOverlay v-if="seasonEnded" />
+  <TeaserPage v-if="showTeaser" />
 
   <PasswordGate v-else-if="!unlocked" @unlocked="unlocked = true" />
 
